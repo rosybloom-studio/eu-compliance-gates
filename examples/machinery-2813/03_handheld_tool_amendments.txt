@@ -1,0 +1,10 @@
+EU DECLARATION OF CONFORMITY (fictional sample - not a real product, not a real manufacturer)
+Product: hand-held reciprocating saw, model RS-18V
+Manufacturer: Example Machinery Co., Ltd (fictional)
+Harmonised standards applied:
+EN ISO 12100:2010
+EN 62841-1:2015/A11:2022
+EN 62841-2-11:2016/A11:2024
+EN IEC 62841-4-7:2022
+EN IEC 62061:2021/A1:2024
+EN ISO 13855:2024

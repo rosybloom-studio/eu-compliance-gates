@@ -1,0 +1,20 @@
+{
+  "importer": "Example Metals Ltd (fictional)",
+  "destination": "uk",
+  "as_of": "2027-12-01",
+  "expect_next_30d_gbp": 0,
+  "imports": [
+    { "date": "2027-01-12", "market": "uk", "cn": "7604 29 90", "net_mass_t": 20.0, "customs_value_gbp": 52000 },
+    { "date": "2027-04-20", "market": "uk", "cn": "7604 29 90", "net_mass_t": 22.0, "customs_value_gbp": 47000 },
+    { "date": "2027-08-05", "market": "uk", "cn": "7603 20 00", "net_mass_t": 18.0, "customs_value_gbp": 47000 },
+    { "date": "2027-11-18", "market": "uk", "cn": "7606 12 10", "net_mass_t": 24.0, "customs_value_gbp": 52000 }
+  ],
+  "supplier_data": {
+    "direct": "yes",
+    "indirect": "unsure",
+    "precursor": "yes",
+    "precursor_mass": "yes",
+    "verified": "yes",
+    "operator": "yes"
+  }
+}

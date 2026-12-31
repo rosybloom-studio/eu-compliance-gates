@@ -1,0 +1,46 @@
+Commission Implementing Decision (EU) 2026/2813 - harmonised standards for machinery (Regulation (EU) 2023/1230)
+OJ L, 2026/2813, 31.12.2026 - applies from 20 January 2027 - Annex table as of 2026-12-31
+Annex: 793 references (1 A-type, 93 B-type, 699 C-type) - 553 restricted, 240 unrestricted, 59 withdrawn
+
+[1] EN ISO 12100:2010
+    UNRESTRICTED - A-type - listed as EN ISO 12100:2010
+    note: A-type standard: listed without a restriction, but the Annex explanatory note says application of an A-type standard alone does not give a full presumption of conformity.
+
+[2] EN 280-1:2022
+    RESTRICTED - C-type No. 11 - listed as EN 280-1:2022
+    No presumption of conformity for 3 EHSR points:
+      - 1.1.9    Protection against corruption
+      - 1.2.1    Safety and reliability of control systems, second paragraph, point (f), and self-evolving control systems, third paragraph, points (a), (b) and (c)
+      - 3.5.4    Risk of contact with live overhead power lines of mobile machinery or related products
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[3] EN 280-2:2022
+    RESTRICTED - C-type No. 12 - listed as EN 280-2:2022
+    No presumption of conformity for 4 EHSR points:
+      - 1.1.9    Protection against corruption
+      - 1.2.1    Safety and reliability of control systems, second paragraph, point (f), and self-evolving control systems, third paragraph, points (a), (b) and (c)
+      - 1.3.7    Risks related to moving parts
+      - 3.5.4    Risk of contact with live overhead power lines of mobile machinery or related products
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[4] EN 60204-1:2018
+    RESTRICTED - B-type No. 84 - listed as EN 60204-1:2018
+    No presumption of conformity for 3 EHSR points:
+      - 1.1.9    Protection against corruption
+      - 1.2.1    Safety and reliability of control systems, second paragraph, point (f), and self-evolving control systems, third paragraph, points (a), (b) and (c)
+      - 1.2.6    Failure of the power supply or communication network
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[5] EN ISO 13849-1:2023
+    RESTRICTED - B-type No. 56 - listed as EN ISO 13849-1:2023
+    No presumption of conformity for 5 EHSR points:
+      - 1.1.2    Principles of safety integration
+      - 1.2.1    Safety and reliability of control systems, second paragraph, point (f), and self-evolving control systems, third paragraph, points (a), (b) and (c)
+      - 1.2.6    Failure of the power supply or communication network
+      - 3.3      Control systems of autonomous mobile machinery or related products
+      - 3.3.5    Control circuit failure of autonomous mobile machinery or related products
+    Also restricted for the general principles: no presumption of conformity for (a) risks from the intended evolution of fully or partially self-evolving behaviour or logic with varying levels of autonomy, and (b) risk assessment for assemblies of machinery controlled so that they function as an integral whole.
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+Summary: 5 citation(s) - 4 restricted - 1 unrestricted - 0 not listed - 0 ambiguous
+GATE: HOLD - restricted or not-listed citation(s) need evidence before you rely on the DoC

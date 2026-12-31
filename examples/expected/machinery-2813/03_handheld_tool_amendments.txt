@@ -1,0 +1,56 @@
+Commission Implementing Decision (EU) 2026/2813 - harmonised standards for machinery (Regulation (EU) 2023/1230)
+OJ L, 2026/2813, 31.12.2026 - applies from 20 January 2027 - Annex table as of 2026-12-31
+Annex: 793 references (1 A-type, 93 B-type, 699 C-type) - 553 restricted, 240 unrestricted, 59 withdrawn
+
+[1] EN ISO 12100:2010
+    UNRESTRICTED - A-type - listed as EN ISO 12100:2010
+    note: A-type standard: listed without a restriction, but the Annex explanatory note says application of an A-type standard alone does not give a full presumption of conformity.
+
+[2] EN 62841-1:2015/A11:2022
+    RESTRICTED - C-type No. 654 - listed as EN 62841-1:2015; EN 62841-1:2015/AC:2015; EN 62841-1:2015/A11:2022
+    No presumption of conformity for 5 EHSR points:
+      - 1.1.2    Principles of safety integration
+      - 1.1.6    Ergonomics
+      - 1.1.9    Protection against corruption
+      - 1.2.3    Starting
+      - 2.2.1    General provisions for portable hand-held or hand-guided machinery or related products
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[3] EN 62841-2-11:2016/A11:2024
+    RESTRICTED - C-type No. 666 - listed as EN 62841-2-11:2016; EN 62841-2-11:2016/A1:2020; EN 62841-2-11:2016/A11:2024
+    No presumption of conformity for 3 EHSR points:
+      - 1.1.2    Principles of safety integration
+      - 1.1.9    Protection against corruption
+      - 1.2.6    Failure of the power supply or communication network
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[4] EN IEC 62841-4-7:2022
+    RESTRICTED - C-type No. 697 - listed as EN IEC 62841-4-7:2022; EN IEC 62841-4-7:2022/A11:2022; EN IEC 62841-4-7:2022/AC:2023-05; EN IEC 62841-4-7:2022/AC:2023-10
+    No presumption of conformity for 5 EHSR points:
+      - 1.1.2    Principles of safety integration
+      - 1.1.6    Ergonomics
+      - 1.1.9    Protection against corruption
+      - 2.2.1.1  Instructions for use for portable hand-held or hand-guided machinery or related products
+      - 3.6.3.1  Instructions for use as regards vibrations
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[5] EN IEC 62061:2021/A1:2024
+    RESTRICTED - B-type No. 92 - listed as EN IEC 62061:2021; EN IEC 62061:2021/A1:2024
+    No presumption of conformity for 4 EHSR points:
+      - 1.1.2    Principles of safety integration
+      - 1.1.9    Protection against corruption
+      - 1.2.1    Safety and reliability of control systems, second paragraph, point (f), and self-evolving control systems, third paragraph, points (a), (b) and (c)
+      - 1.2.6    Failure of the power supply or communication network
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[6] EN ISO 13855:2024
+    RESTRICTED - B-type No. 62 - listed as EN ISO 13855:2024
+    No presumption of conformity for 3 EHSR points:
+      - 1.1.2    Principles of safety integration
+      - 1.1.9    Protection against corruption
+      - 1.2.1    Safety and reliability of control systems, second paragraph, point (f), and self-evolving control systems, third paragraph, points (a), (b) and (c)
+    Also restricted for the general principles: no presumption of conformity for (a) risks from the intended evolution of fully or partially self-evolving behaviour or logic with varying levels of autonomy, and (b) risk assessment for assemblies of machinery controlled so that they function as an integral whole.
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+Summary: 6 citation(s) - 5 restricted - 1 unrestricted - 0 not listed - 0 ambiguous
+GATE: HOLD - restricted or not-listed citation(s) need evidence before you rely on the DoC

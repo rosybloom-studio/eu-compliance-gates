@@ -1,0 +1,11 @@
+{
+  "importer": "Example Importer BV (fictional)",
+  "destination": "eu",
+  "eu_year": 2026,
+  "authorised_cbam_declarant": "unsure",
+  "imports": [
+    { "date": "2026-04-09", "market": "eu", "cn": "7604 29 90", "net_mass_t": 18.0 },
+    { "date": "2026-09-22", "market": "eu", "cn": "7604 29 90", "net_mass_t": 13.0 }
+  ],
+  "supplier_data": {}
+}

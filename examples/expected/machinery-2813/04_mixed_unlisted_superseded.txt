@@ -1,0 +1,30 @@
+Commission Implementing Decision (EU) 2026/2813 - harmonised standards for machinery (Regulation (EU) 2023/1230)
+OJ L, 2026/2813, 31.12.2026 - applies from 20 January 2027 - Annex table as of 2026-12-31
+Annex: 793 references (1 A-type, 93 B-type, 699 C-type) - 553 restricted, 240 unrestricted, 59 withdrawn
+
+[1] EN 60204-1:2018
+    RESTRICTED - B-type No. 84 - listed as EN 60204-1:2018
+    No presumption of conformity for 3 EHSR points:
+      - 1.1.9    Protection against corruption
+      - 1.2.1    Safety and reliability of control systems, second paragraph, point (f), and self-evolving control systems, third paragraph, points (a), (b) and (c)
+      - 1.2.6    Failure of the power supply or communication network
+    -> evidence these points outside the standard (risk assessment / technical file).
+
+[2] EN ISO 13849-1:2015
+    NOT LISTED - no reference for Regulation (EU) 2023/1230 in the Annex
+    note: Not cited in the Annex to Decision (EU) 2026/2813: a standard without an OJ reference gives no presumption of conformity under Article 20(1) of Regulation (EU) 2023/1230 (applies from 20 January 2027).
+    did you mean: EN ISO 13849-1:2023  (B-type No. 56, restricted)
+
+[3] EN ISO 13855:2010
+    UNRESTRICTED - B-type No. 61 - listed as EN ISO 13855:2010
+    note: Withdrawn from the OJ on 7 March 2028 (Article 2) - check that the declaration does not rely on this edition.
+
+[4] EN 1570-1:2024
+    UNRESTRICTED - C-type No. 118 - listed as EN 1570-1:2024
+
+[5] EN 9999:2030
+    NOT LISTED - no reference for Regulation (EU) 2023/1230 in the Annex
+    note: Not cited in the Annex to Decision (EU) 2026/2813: a standard without an OJ reference gives no presumption of conformity under Article 20(1) of Regulation (EU) 2023/1230 (applies from 20 January 2027).
+
+Summary: 5 citation(s) - 1 restricted - 2 unrestricted - 2 not listed - 0 ambiguous
+GATE: HOLD - restricted or not-listed citation(s) need evidence before you rely on the DoC

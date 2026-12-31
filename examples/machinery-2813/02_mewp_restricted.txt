@@ -1,0 +1,9 @@
+EU DECLARATION OF CONFORMITY (fictional sample - not a real product, not a real manufacturer)
+Product: self-propelled mobile elevating work platform, model VL-140
+Manufacturer: Example Machinery Co., Ltd (fictional)
+Harmonised standards applied:
+EN ISO 12100:2010
+EN 280-1:2022
+EN 280-2:2022
+EN 60204-1:2018
+EN ISO 13849-1:2023

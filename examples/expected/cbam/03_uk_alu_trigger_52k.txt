@@ -1,0 +1,21 @@
+VERDICT  GREEN - EVIDENCE READY
+Importer  Example Metals Ltd (fictional)  |  destination UK  |  as of 2027-12-01
+Primary   CN 7604 29 90 - Aluminium - largest line; the gate is per good
+
+  EU 50 t    not a destination
+  UK GBP 50k trigger 2027-02-01 - GBP 52,000 (backward test) >= GBP 50,000 -> register by 2028-01-31 (Sch. 17 para 2(2))
+  Notes      EU: 50 t = net mass, all CN codes, per calendar year, no de minimis for electricity or hydrogen  |  UK: GBP = customs value, 12-month rolling + 30-day forward test; records 6 years from 1 Jan 2027 (SI 2026/802)
+
+  [PASS ] CN 7604 29 90 - Aluminium - Annex I good   (Annex I)
+  [NOTE ] UK only - the EU 50-tonne threshold is not assessed   (Art. 2a)
+  [PASS ] Over GBP 50,000 - UK registration triggered 2027-02-01 (GBP 52,000, backward test); register by 2028-01-31   (Sch. 17 para 2(2); SI 2026/830)
+  [PASS ] Direct emissions - installation operator's own figure held   (Art. 7(2)(a), Annex IV)
+  [NOTE ] Indirect (electricity) emissions are not counted for aluminium - Annex II (direct only)   (Art. 7(1), Annex II)
+  [PASS ] Precursors included - upstream goods and their emissions are in the figure   (Art. 3(22))
+  [PASS ] Verified 2026 emissions report - accredited verifier   (Art. 8, Annex VI; IR 2025/2546)
+  [PASS ] Precursor mass stated - tonnes per tonne of good   (Annex IV points 2-3)
+  [PASS ] Actual-value route - the default-value mark-up is avoided   (Art. 7(2)(a))
+  [PASS ] Operator identity, production route and monitoring plan held   (Art. 7(5), Annex V)
+
+  8 PASS | 0 AMBER | 0 RED | 2 NOTE
+  Not tax, customs or legal advice; not an accredited CBAM verifier.

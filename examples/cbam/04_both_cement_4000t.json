@@ -1,0 +1,22 @@
+{
+  "importer": "Example Building Materials AB (fictional)",
+  "destination": "both",
+  "eu_year": 2026,
+  "as_of": "2027-07-01",
+  "expect_next_30d_gbp": 0,
+  "authorised_cbam_declarant": "yes",
+  "imports": [
+    { "date": "2026-03-11", "market": "eu", "cn": "2523 10 00", "net_mass_t": 2000.0 },
+    { "date": "2026-07-08", "market": "eu", "cn": "2523 10 00", "net_mass_t": 2000.0 },
+    { "date": "2027-02-15", "market": "uk", "cn": "2523 10 00", "customs_value_gbp": 340000 },
+    { "date": "2027-06-21", "market": "uk", "cn": "2523 10 00", "customs_value_gbp": 280000 }
+  ],
+  "supplier_data": {
+    "direct": "yes",
+    "indirect": "no",
+    "precursor": "no",
+    "precursor_mass": "no",
+    "verified": "no",
+    "operator": "no"
+  }
+}

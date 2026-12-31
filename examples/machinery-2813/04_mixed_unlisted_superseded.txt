@@ -1,0 +1,9 @@
+EU DECLARATION OF CONFORMITY (fictional sample - not a real product, not a real manufacturer)
+Product: stationary lifting table with control cabinet, model LT-500
+Manufacturer: Example Machinery Co., Ltd (fictional)
+Harmonised standards applied:
+EN 60204-1:2018
+EN ISO 13849-1:2015
+EN ISO 13855:2010
+EN 1570-1:2024
+EN 9999:2030

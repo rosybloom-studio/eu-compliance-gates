@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eu-compliance-gates"
+version = "0.1.0"
+description = "Dependency-free CLI gates: EU Machinery Regulation harmonised standards (Decision (EU) 2026/2813) and EU/UK CBAM small-import thresholds."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "RosyBloom Studio" }]
+keywords = [
+    "eu-machinery-regulation",
+    "2023-1230",
+    "2026-2813",
+    "harmonised-standards",
+    "declaration-of-conformity",
+    "cbam",
+    "compliance",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Manufacturing",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+    "Environment :: Console",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+machinery-2813-gate = "eu_compliance_gates.machinery_2813:main"
+cbam-gate = "eu_compliance_gates.cbam:main"
+
+[tool.setuptools]
+packages = ["eu_compliance_gates"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

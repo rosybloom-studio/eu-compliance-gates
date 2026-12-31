@@ -1,0 +1,23 @@
+VERDICT  RED - FIX BEFORE YOU IMPORT OR FILE
+Importer  Example Importer GmbH (fictional)  |  destination EU
+Primary   CN 7318 15 90 - Iron & steel - largest line; the gate is per good
+
+  EU 50 t    310.00 t of 2026 net mass > 50 t -> IN SCOPE, whole year (Art. 2a)
+  UK GBP 50k not a destination
+  Notes      EU: 50 t = net mass, all CN codes, per calendar year, no de minimis for electricity or hydrogen  |  UK: GBP = customs value, 12-month rolling + 30-day forward test; records 6 years from 1 Jan 2027 (SI 2026/802)
+
+  [RED ] Not an authorised CBAM declarant - Annex I goods may be imported into the EU only by one (Art. 4)   (Art. 4, 5)
+  [PASS ] CN 7318 15 90 - Iron & steel - Annex I good   (Annex I)
+  [PASS ] Over 50 tonnes - 310.00 t of 2026 net mass in scope; the whole year counts   (Art. 2a(1)-(2), Annex VII)
+  [NOTE ] EU only - the UK GBP 50,000 threshold is not assessed   (Sch. 17 para 2(2))
+  [PASS ] Direct emissions - installation operator's own figure held   (Art. 7(2)(a), Annex IV)
+  [NOTE ] Indirect (electricity) emissions are not counted for iron & steel - Annex II (direct only)   (Art. 7(1), Annex II)
+  [AMBER] Precursors missing or not confirmed - upstream goods are not in the figure   (Art. 3(22), Annex IV)
+  [AMBER] No accredited verification for 2026 - you will declare on default values   (Art. 8)
+  [AMBER] Precursor mass not received - ask for tonnes per tonne of good   (Annex IV points 2-3)
+  [AMBER] Default values would apply - EU mark-up 10% (2026) > 20% (2027) > 30% (2028+); UK +10% (fertiliser 0%)   (IR 2025/2621 Annex I; UK Default Values notice)
+  [AMBER] Operator identity / production route records incomplete - ask the installation operator, not the trader   (Annex V; IR 2025/2547)
+
+  3 PASS | 5 AMBER | 1 RED | 2 NOTE
+  Ask the supplier: precursor, verified, precursor_mass, operator
+  Not tax, customs or legal advice; not an accredited CBAM verifier.

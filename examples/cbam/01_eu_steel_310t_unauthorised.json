@@ -1,0 +1,18 @@
+{
+  "importer": "Example Importer GmbH (fictional)",
+  "destination": "eu",
+  "eu_year": 2026,
+  "authorised_cbam_declarant": "no",
+  "imports": [
+    { "date": "2026-02-14", "market": "eu", "cn": "7318 15 90", "net_mass_t": 180.0, "customs_value_gbp": 205000 },
+    { "date": "2026-06-03", "market": "eu", "cn": "7318 15 90", "net_mass_t": 130.0, "customs_value_gbp": 148000 }
+  ],
+  "supplier_data": {
+    "direct": "yes",
+    "indirect": "unsure",
+    "precursor": "no",
+    "precursor_mass": "no",
+    "verified": "no",
+    "operator": "no"
+  }
+}

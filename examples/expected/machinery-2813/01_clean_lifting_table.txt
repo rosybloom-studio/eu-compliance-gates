@@ -1,0 +1,16 @@
+Commission Implementing Decision (EU) 2026/2813 - harmonised standards for machinery (Regulation (EU) 2023/1230)
+OJ L, 2026/2813, 31.12.2026 - applies from 20 January 2027 - Annex table as of 2026-12-31
+Annex: 793 references (1 A-type, 93 B-type, 699 C-type) - 553 restricted, 240 unrestricted, 59 withdrawn
+
+[1] EN ISO 12100:2010
+    UNRESTRICTED - A-type - listed as EN ISO 12100:2010
+    note: A-type standard: listed without a restriction, but the Annex explanatory note says application of an A-type standard alone does not give a full presumption of conformity.
+
+[2] EN 1570-1:2024
+    UNRESTRICTED - C-type No. 118 - listed as EN 1570-1:2024
+
+[3] EN 1570-2:2016
+    UNRESTRICTED - C-type No. 119 - listed as EN 1570-2:2016
+
+Summary: 3 citation(s) - 0 restricted - 3 unrestricted - 0 not listed - 0 ambiguous
+GATE: PASS - every cited reference is listed without a restriction

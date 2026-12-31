@@ -1,0 +1,23 @@
+VERDICT  AMBER - GAPS TO CLOSE
+Importer  Example Building Materials AB (fictional)  |  destination BOTH  |  as of 2027-07-01
+Primary   CN 2523 10 00 - Cement - largest line; the gate is per good
+
+  EU 50 t    4,000.00 t of 2026 net mass > 50 t -> IN SCOPE, whole year (Art. 2a)
+  UK GBP 50k trigger 2027-03-01 - GBP 340,000 (backward test) >= GBP 50,000 -> register by 2028-01-31 (Sch. 17 para 2(2))
+  Notes      EU: 50 t = net mass, all CN codes, per calendar year, no de minimis for electricity or hydrogen  |  UK: GBP = customs value, 12-month rolling + 30-day forward test; records 6 years from 1 Jan 2027 (SI 2026/802)
+
+  [PASS ] Authorised CBAM declarant (EU) - status confirmed   (Art. 4, 5)
+  [PASS ] CN 2523 10 00 - Cement - Annex I good   (Annex I)
+  [PASS ] Over 50 tonnes - 4,000.00 t of 2026 net mass in scope; the whole year counts   (Art. 2a(1)-(2), Annex VII)
+  [PASS ] Over GBP 50,000 - UK registration triggered 2027-03-01 (GBP 340,000, backward test); register by 2028-01-31   (Sch. 17 para 2(2); SI 2026/830)
+  [PASS ] Direct emissions - installation operator's own figure held   (Art. 7(2)(a), Annex IV)
+  [AMBER] Indirect emissions missing - the EU charges direct + indirect for cement   (Art. 7(4))
+  [AMBER] Precursors missing or not confirmed - upstream goods are not in the figure   (Art. 3(22), Annex IV)
+  [AMBER] No accredited verification for 2026 - you will declare on default values   (Art. 8)
+  [AMBER] Precursor mass not received - ask for tonnes per tonne of good   (Annex IV points 2-3)
+  [AMBER] Default values would apply - EU mark-up 10% (2026) > 20% (2027) > 30% (2028+); UK +10% (fertiliser 0%)   (IR 2025/2621 Annex I; UK Default Values notice)
+  [AMBER] Operator identity / production route records incomplete - ask the installation operator, not the trader   (Annex V; IR 2025/2547)
+
+  5 PASS | 6 AMBER | 0 RED | 0 NOTE
+  Ask the supplier: indirect, precursor, verified, precursor_mass, operator
+  Not tax, customs or legal advice; not an accredited CBAM verifier.
