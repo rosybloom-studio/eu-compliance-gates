@@ -16,7 +16,7 @@ Python standard library only (3.9+). No network calls. No install needed to run 
 ## Quick start
 
 ```bash
-git clone https://github.com/KIMBONGSEOP0610/eu-compliance-gates.git
+git clone https://github.com/rosybloom-studio/eu-compliance-gates.git
 cd eu-compliance-gates        # nothing to install: standard library only
 
 # 1) Machinery Regulation harmonised-standards gate
