@@ -1,0 +1,21 @@
+VERDICT  OUT OF SCOPE - BELOW GBP 50,000
+Importer  Example Fabrication Ltd (fictional)  |  destination UK  |  as of 2027-12-01
+Primary   CN 7306 30 80 - Iron & steel
+
+  EU 50 t    not a destination
+  UK GBP 50k below GBP 50,000 - rolling 12m GBP 20,000 at 2027-12-01 (GBP 60,000 EU/EEA/CH-origin left out) -> no trigger; re-test on the 1st of each month
+  Notes      EU: 50 t = net mass, all CN codes, per calendar year, no de minimis for electricity or hydrogen  |  UK: GBP = customs value, 12-month rolling + 30-day forward test; records 6 years from 1 Jan 2027 (SI 2026/802)
+
+  [PASS ] CN 7306 30 80 - Iron & steel - Annex I good   (Annex I)
+  [NOTE ] UK only - the EU 50-tonne threshold is not assessed   (Art. 2a)
+  [NOTE ] Below GBP 50,000 - no UK trigger yet (rolling 12m GBP 20,000 at 2027-12-01; GBP 60,000 of EU/EEA/CH-origin goods left out); re-test on the 1st of each month   (Sch. 17 para 2(2))
+  [NOTE ] Direct emissions - not scored (out of scope)   (Art. 3(21), 7(2)(a))
+  [NOTE ] Indirect emissions - not scored (out of scope)   (Art. 7(1), Annex II)
+  [NOTE ] Precursors - not scored (out of scope)   (Art. 3(22), Annex IV)
+  [NOTE ] Verified 2026 report - not scored (out of scope)   (Art. 8, Annex VI)
+  [NOTE ] Precursor mass - not scored (out of scope)   (Annex IV points 2-3)
+  [NOTE ] Default-value mark-up - not scored (out of scope)   (IR 2025/2621 Annex I)
+  [NOTE ] Operator identity & monitoring plan - not scored (out of scope)   (Art. 7(5), Annex V)
+
+  1 PASS | 0 AMBER | 0 RED | 9 NOTE
+  Not tax, customs or legal advice; not an accredited CBAM verifier.

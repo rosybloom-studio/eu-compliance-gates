@@ -2,7 +2,7 @@
 """EU CBAM (50 t) vs UK CBAM (GBP 50,000, from 1 Jan 2027):
 a small-import threshold and supplier-data gate.  Standard library only.
 
-Rules checked against the primary texts on 31 December 2026:
+Rules checked against the primary texts on 2 January 2027:
 
   EU  Regulation (EU) 2023/956 (consolidated 20 Oct 2025, as amended by
       Reg. (EU) 2025/2083) - Art. 2a, 4, 5, 6(1), 7, 8, 20(1), 21, 22(1)-(2a);
@@ -16,6 +16,18 @@ The two borders measure different things:
       per calendar year.  No de minimis for electricity or hydrogen (Art. 2a(4)).
   UK  GBP 50,000 of CUSTOMS VALUE, rolling 12-month look-back tested on the
       1st of each month, or a 30-day forward expectation (Sch. 17 para 2(2)).
+
+UK origin split (draft Finance Bill legislation published 23 Nov 2026; HMRC
+  guidance updated 9 Dec 2026; not yet enacted - retrospective to 1 Jan 2027
+  once enacted): goods originating in the EU, EEA or Switzerland are not
+  charged UK CBAM and are LEFT OUT of the GBP 50,000 registration test.
+  Each import row may carry an optional "origin" field; values EU, EEA, CH
+  (and the EEA states Iceland, Liechtenstein, Norway) are exempt.  A row
+  without "origin", or with any other value (e.g. CN), counts towards the
+  threshold.  Origin is the place of production under the UK's non-preferential
+  rules of origin, not the port of shipment - goods merely moved through the
+  EU still count.  Until the exemption is enacted, keep the origin evidence
+  (certificate of origin, mill MTC) and the usual CBAM records.
 
 Informational self-check only - not tax, customs or legal advice; not an
 accredited CBAM verifier.
@@ -33,11 +45,16 @@ import re
 import sys
 from datetime import date, timedelta
 
-CHECKED_ON = "2026-12-31"
+CHECKED_ON = "2027-01-02"
 EU_THRESHOLD_T = 50.0            # Art. 2a(1), Annex VII - 50 tonnes of net mass
 UK_THRESHOLD_GBP = 50000.0       # Finance Act 2026 Sch. 17 para 2(2)
 UK_START = date(2027, 1, 1)      # UK CBAM applies to goods imported on/after this date
 UK_REG_OPENS = date(2028, 1, 1)  # registration opens (SI 2026/830)
+
+# Draft Finance Bill legislation, 23 Nov 2026: goods originating in the EU, EEA or
+# Switzerland are not charged UK CBAM and are left out of the GBP 50,000 test.
+UK_ORIGIN_EXEMPT = {"EU", "EU27", "EU-27", "EEA", "CH", "SWITZERLAND", "CHE",
+                    "IS", "ISLAND", "ICELAND", "LI", "LIECHTENSTEIN", "NO", "NORWAY"}
 
 SECTOR_LABEL = {
     "cement": "Cement", "iron_steel": "Iron & steel", "aluminium": "Aluminium",
@@ -58,6 +75,18 @@ EXCL72 = {"72023000", "72025000", "72027000", "72028000", "72029100",
 
 def _digits(s) -> str:
     return re.sub(r"\D", "", str(s or ""))
+
+
+def origin_exempt(origin) -> bool:
+    """True if the goods originate in the EU, EEA or Switzerland.
+
+    Draft Finance Bill legislation, 23 Nov 2026 (not yet enacted; retrospective to
+    1 Jan 2027 once enacted): such goods are not charged UK CBAM and their value is
+    left out of the GBP 50,000 registration test.  Origin = place of production under
+    the UK's non-preferential rules of origin, not the port of shipment.
+    """
+    o = re.sub(r"\s+", " ", str(origin or "").strip()).upper()
+    return o in UK_ORIGIN_EXEMPT
 
 
 def _num(v) -> float:
@@ -184,22 +213,41 @@ def uk_register_by(trigger: date) -> date:
 
 
 def uk_threshold(rows: list, tested: bool, as_of: date | None,
-                 expect_next_30d_gbp: float) -> dict:
-    """UK: GBP 50,000 customs value - monthly rolling 12-month test + 30-day forward test."""
+                 expect_next_30d_gbp: float, expect_next_30d_exempt_gbp: float = 0.0) -> dict:
+    """UK: GBP 50,000 customs value - monthly rolling 12-month test + 30-day forward test.
+
+    Goods originating in the EU, EEA or Switzerland (row["origin"] in UK_ORIGIN_EXEMPT)
+    are left out of the GBP 50,000 registration value - draft Finance Bill legislation,
+    23 Nov 2026 (not yet enacted; retrospective to 1 Jan 2027 once enacted).
+    """
+    fwd_gbp = max(0.0, expect_next_30d_gbp - expect_next_30d_exempt_gbp)
     out = {"tested": tested, "threshold_gbp": UK_THRESHOLD_GBP, "in_scope": None,
            "trigger_date": None, "basis": None, "value_gbp": None,
            "register_by": None, "forward_expected_gbp": expect_next_30d_gbp,
-           "rolling_12m_latest": None}
+           "forward_exempt_gbp": expect_next_30d_exempt_gbp,
+           "forward_counted_gbp": round(fwd_gbp, 2),
+           "rolling_12m_latest": None, "exempt_value_gbp": 0.0, "exempt_rows": 0,
+           "reason": None}
     if not tested:
         return out
-    uk_rows = sorted(((r["date"], r["customs_value_gbp"], classify(r["cn"])["sector"])
-                      for r in rows
-                      if r["market"] == "uk" and classify(r["cn"])["in_uk"]),
-                     key=lambda x: x[0])
+    uk_all = sorted(((r["date"], r["customs_value_gbp"], classify(r["cn"])["sector"],
+                      origin_exempt(r.get("origin")))
+                     for r in rows
+                     if r["market"] == "uk" and classify(r["cn"])["in_uk"]),
+                    key=lambda x: x[0])
     # Drop any electricity-only rows: not a UK CBAM good (Sch. 16 has no electricity)
-    uk_rows = [r for r in uk_rows if r[2] != "electricity"]
-    if not uk_rows:
+    uk_all = [r for r in uk_all if r[2] != "electricity"]
+    if not uk_all:
         out["in_scope"] = False
+        out["reason"] = "no_goods"
+        return out
+    out["exempt_value_gbp"] = round(sum(val for _d, val, _s, ex in uk_all if ex), 2)
+    out["exempt_rows"] = sum(1 for _d, _v, _s, ex in uk_all if ex)
+    uk_rows = [(d, val, s) for d, val, s, ex in uk_all if not ex]
+    if not uk_rows:
+        # Every UK CBAM line originates in the EU, EEA or Switzerland.
+        out["in_scope"] = False
+        out["reason"] = "origin_exempt"
         return out
 
     anchor = max(as_of or uk_rows[-1][0], uk_rows[-1][0])
@@ -217,17 +265,20 @@ def uk_threshold(rows: list, tested: bool, as_of: date | None,
         test = add_months(test, 1)
 
     # Forward test: on any day, expect GBP 50,000 or more within the next 30 days
+    # (after leaving out any expected EU/EEA/CH-origin value)
     fwd = None
-    if expect_next_30d_gbp >= UK_THRESHOLD_GBP and as_of is not None:
-        fwd = (as_of, expect_next_30d_gbp)
+    if fwd_gbp >= UK_THRESHOLD_GBP and as_of is not None:
+        fwd = (as_of, fwd_gbp)
 
     hits = [h for h in (back, fwd) if h]
     out["rolling_12m_latest"] = latest
     if not hits:
         out["in_scope"] = False
+        out["reason"] = "below_50"
         return out
     trig, val = min(hits, key=lambda h: h[0])
     out["in_scope"] = True
+    out["reason"] = "over_50"
     out["trigger_date"] = trig.isoformat()
     out["value_gbp"] = round(val, 2)
     out["basis"] = "forward" if fwd and trig == fwd[0] else "backward"
@@ -315,14 +366,23 @@ def gate(sector: str, cn: str, eu: dict, uk: dict, supplier: dict,
         add(3, "uk_threshold", "note", "Electricity is not a UK CBAM good - no UK threshold test",
             "Finance Act 2026 Sch. 16")
     elif uk["in_scope"]:
+        ex = (f"; GBP {uk['exempt_value_gbp']:,.0f} of EU/EEA/CH-origin goods left out of the threshold"
+              if uk.get("exempt_value_gbp") else "")
         add(3, "uk_threshold", "pass",
             f"Over GBP 50,000 - UK registration triggered {uk['trigger_date']} "
-            f"(GBP {uk['value_gbp']:,.0f}, {uk['basis']} test); register by {uk['register_by']}",
+            f"(GBP {uk['value_gbp']:,.0f}, {uk['basis']} test){ex}; register by {uk['register_by']}",
             "Sch. 17 para 2(2); SI 2026/830")
+    elif uk.get("reason") == "origin_exempt":
+        add(3, "uk_threshold", "note",
+            f"Below GBP 50,000 - GBP {uk['exempt_value_gbp']:,.0f} of EU/EEA/CH-origin goods left out of the UK threshold "
+            f"(draft legislation, 23 Nov 2026; not yet enacted - retrospective to 1 Jan 2027 once enacted)",
+            "Sch. 17 para 2(2); draft Finance Bill legislation 23 Nov 2026")
     elif uk["rolling_12m_latest"]:
         lt = uk["rolling_12m_latest"]
+        ex = (f"; GBP {uk['exempt_value_gbp']:,.0f} of EU/EEA/CH-origin goods left out"
+              if uk.get("exempt_value_gbp") else "")
         add(3, "uk_threshold", "note",
-            f"Below GBP 50,000 - no UK trigger yet (rolling 12m GBP {lt['rolling_12m_gbp']:,.0f} at {lt['date']}); re-test on the 1st of each month",
+            f"Below GBP 50,000 - no UK trigger yet (rolling 12m GBP {lt['rolling_12m_gbp']:,.0f} at {lt['date']}{ex}); re-test on the 1st of each month",
             "Sch. 17 para 2(2)")
     else:
         add(3, "uk_threshold", "note", "Below GBP 50,000 - no UK registration trigger yet",
@@ -440,6 +500,8 @@ def gate(sector: str, cn: str, eu: dict, uk: dict, supplier: dict,
             verdict_label = "OUT OF SCOPE - BELOW BOTH THRESHOLDS"
         elif want_eu:
             verdict_label = "OUT OF SCOPE - BELOW 50 TONNES"
+        elif uk.get("reason") == "origin_exempt":
+            verdict_label = "OUT OF SCOPE - BELOW GBP 50,000 (EU/EEA/CH ORIGIN LEFT OUT)"
         else:
             verdict_label = "OUT OF SCOPE - BELOW GBP 50,000"
     elif counts["red"] > 0:
@@ -470,6 +532,7 @@ def run(record: dict) -> dict:
             "market": row.get("market", "eu"),
             "net_mass_t": _num(row.get("net_mass_t")),
             "customs_value_gbp": _num(row.get("customs_value_gbp")),
+            "origin": row.get("origin"),
         })
     year = int(record.get("eu_year") or (max(i["date"].year for i in imports) if imports else 2026))
     as_of = date.fromisoformat(record["as_of"]) if record.get("as_of") else None
@@ -477,7 +540,8 @@ def run(record: dict) -> dict:
     want_eu = dest in ("eu", "both")
     want_uk = dest in ("uk", "both")
     eu = eu_threshold(imports, year, want_eu)
-    uk = uk_threshold(imports, want_uk, as_of, _num(record.get("expect_next_30d_gbp")))
+    uk = uk_threshold(imports, want_uk, as_of, _num(record.get("expect_next_30d_gbp")),
+                      _num(record.get("expect_next_30d_exempt_gbp")))
 
     # primary CN: the largest line in scope (mass for EU, value for UK), or an explicit override
     primary = _digits(record.get("primary_cn") or "")
@@ -538,12 +602,17 @@ def render(r: dict) -> str:
     if not uk["tested"]:
         out.append("  UK GBP 50k not a destination")
     elif uk["in_scope"]:
-        out.append(f"  UK GBP 50k trigger {uk['trigger_date']} - GBP {uk['value_gbp']:,.0f} ({uk['basis']} test) >= GBP 50,000"
+        ex = f" (GBP {uk['exempt_value_gbp']:,.0f} EU/EEA/CH-origin left out)" if uk.get("exempt_value_gbp") else ""
+        out.append(f"  UK GBP 50k trigger {uk['trigger_date']} - GBP {uk['value_gbp']:,.0f} ({uk['basis']} test){ex} >= GBP 50,000"
                    f" -> register by {uk['register_by']} (Sch. 17 para 2(2))")
+    elif uk.get("reason") == "origin_exempt":
+        out.append(f"  UK GBP 50k below GBP 50,000 - GBP {uk['exempt_value_gbp']:,.0f} of EU/EEA/CH-origin goods left out"
+                   " (draft legislation, 23 Nov 2026) -> no registration trigger; keep origin evidence")
     else:
         lt = uk.get("rolling_12m_latest")
         tail = f" - rolling 12m GBP {lt['rolling_12m_gbp']:,.0f} at {lt['date']}" if lt else ""
-        out.append(f"  UK GBP 50k below GBP 50,000{tail} -> no trigger; re-test on the 1st of each month")
+        ex = f" (GBP {uk['exempt_value_gbp']:,.0f} EU/EEA/CH-origin left out)" if uk.get("exempt_value_gbp") else ""
+        out.append(f"  UK GBP 50k below GBP 50,000{tail}{ex} -> no trigger; re-test on the 1st of each month")
     out.append("  Notes      EU: 50 t = net mass, all CN codes, per calendar year, no de minimis for electricity or hydrogen"
                "  |  UK: GBP = customs value, 12-month rolling + 30-day forward test; records 6 years from 1 Jan 2027 (SI 2026/802)")
     out.append("")

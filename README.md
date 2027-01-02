@@ -139,6 +139,7 @@ The table tells you what the Official Journal says. It cannot tell you whether t
 | Threshold | **50 tonnes of net mass**, all Annex I CN codes aggregated, per importer, per calendar year (Reg. (EU) 2023/956 Art. 2a(1), Annex VII) | **GBP 50,000 of customs value** — rolling 12-month look-back tested on the 1st of each month, or a 30-day forward expectation (Finance Act 2026 Sch. 17 para 2(2)) |
 | Edge | 50.00 t exempt · 50.01 t puts the whole year in scope (Art. 2a(2)) | GBP 49,999.99 no trigger · GBP 50,000 triggers; the earlier test date starts liability |
 | No exemption | Electricity and hydrogen (Art. 2a(4)) | — the threshold is value, not mass |
+| Origin split | — | Goods **originating in the EU, EEA or Switzerland** are not charged and are **left out of the GBP 50,000 test** — draft Finance Bill legislation published 23 November 2026, after the UK–EU ETS link political declaration of 20 November 2026; not yet enacted, retrospective to 1 January 2027 once enacted. Optional `origin` field on each import row (EU / EEA / CH left out; anything else or omitted counts) |
 | Goods | Iron & steel, aluminium, cement, fertilisers, hydrogen, electricity | Same sectors **minus electricity**; scrap excluded |
 
 Given an importer record — import dates, CN codes, net mass, customs value, destination (`eu` / `uk` / `both`) — plus the supplier-data status, the gate returns one verdict:
@@ -157,7 +158,7 @@ The gate is **ten points plus the authorised-declarant flag**:
 | 0 | EU authorised CBAM declarant (checked when EU goods are in scope) | Art. 4, 5 |
 | 1 | CN code — 8 digits, sector, Annex I good / excepted / not a CBAM good | Annex I |
 | 2 | EU 50-tonne test — net mass, calendar year, all codes aggregated; no de minimis for electricity or hydrogen | Art. 2a |
-| 3 | UK GBP 50,000 test — monthly rolling 12-month look-back and 30-day forward test; trigger date and register-by date | Sch. 17 para 2(2); SI 2026/830 |
+| 3 | UK GBP 50,000 test — monthly rolling 12-month look-back and 30-day forward test; EU/EEA/CH-origin goods left out (draft legislation, 23 Nov 2026); trigger date and register-by date | Sch. 17 para 2(2); SI 2026/830 |
 | 4 | Direct emissions (installation operator's own figure) | Art. 7(2)(a) |
 | 5 | Indirect emissions — charged for cement, fertilisers and electricity only (EU) | Art. 7(1), Annex II |
 | 6 | Precursors included in the figure | Art. 3(22) |
@@ -179,8 +180,9 @@ RECORD.json fields:
   eu_year                   calendar year for the EU 50 t test (default: latest import year)
   as_of                     ISO date of the UK forward test (default: latest UK import date)
   expect_next_30d_gbp       expected UK customs value over the next 30 days (forward test)
+  expect_next_30d_exempt_gbp  optional: the part of that expectation originating in the EU, EEA or Switzerland (left out)
   authorised_cbam_declarant "yes" | "no" | "unsure"
-  imports[]                 { "date", "market" ("eu"|"uk"), "cn", "net_mass_t", "customs_value_gbp" }
+  imports[]                 { "date", "market" ("eu"|"uk"), "cn", "net_mass_t", "customs_value_gbp", optional "origin": "EU" | "EEA" | "CH" (exempt, draft legislation 23 Nov 2026) or any other value / omitted (counts) }
   supplier_data             { "direct", "indirect", "precursor", "precursor_mass", "verified", "operator" }
                             each "yes" | "no" | "unsure"
   primary_cn                optional: the CN code the 10-point gate is scored on
@@ -216,7 +218,7 @@ Primary   CN 7604 29 90 - Aluminium - largest line; the gate is per good
   Not tax, customs or legal advice; not an accredited CBAM verifier.
 ```
 
-Four fictional importer records are in [`examples/cbam/`](examples/cbam) with their exact outputs in [`examples/expected/cbam/`](examples/expected/cbam):
+Five fictional importer records are in [`examples/cbam/`](examples/cbam) with their exact outputs in [`examples/expected/cbam/`](examples/expected/cbam):
 
 | Example | Verdict | Exit |
 | --- | --- | ---: |
@@ -224,6 +226,7 @@ Four fictional importer records are in [`examples/cbam/`](examples/cbam) with th
 | `02_eu_alu_31t_below_50.json` | OUT OF SCOPE — 31 t of aluminium, below the EU 50 t line | 0 |
 | `03_uk_alu_trigger_52k.json` | GREEN — UK rolling test triggered on 1 Feb 2027 (GBP 52,000) | 0 |
 | `04_both_cement_4000t.json` | AMBER — 4,000 t cement across both borders, supplier gaps | 1 |
+| `05_uk_eu_origin_steel_80k.json` | OUT OF SCOPE — GBP 80,000 of steel, GBP 60,000 of it EU-origin and left out; GBP 20,000 counts, below GBP 50,000 | 0 |
 
 ### What stays human
 
@@ -359,7 +362,7 @@ The gate checks the format, the datum and the internal consistency of the file. 
 ## Data provenance
 
 - **`machinery_2813` table** — extracted from the English Official Journal issue XHTML of Decision (EU) 2026/2813 (Publications Office Cellar, `oj/L_202602813`, 31 December 2026): 793 rows in the format `part|designation[;amendment…]|EHSR points|flags|withdrawal date`. Row order is the item number within each Part. Flags: `x` restricted, `g` restricted for the general principles.
-- **`cbam` rules** — Regulation (EU) 2023/956 (consolidated 20 October 2025, as amended by Regulation (EU) 2025/2083), IR (EU) 2025/2546 and 2025/2621; UK Finance Act 2026 Part 5, Sch. 16–17, and SI 2026/802, 2026/809, 2026/830, 2026/995; HMRC CBAM rates for Q1 2027 published 17 December 2026.
+- **`cbam` rules** — Regulation (EU) 2023/956 (consolidated 20 October 2025, as amended by Regulation (EU) 2025/2083), IR (EU) 2025/2546 and 2025/2621; UK Finance Act 2026 Part 5, Sch. 16–17, and SI 2026/802, 2026/809, 2026/830, 2026/995; HMRC CBAM rates for Q1 2027 published 17 December 2026; HMRC guidance on imported CBAM goods that do not count towards the registration threshold (updated 9 December 2026); HMRC draft legislation of 23 November 2026 on the EU, EEA and Swiss-origin exemption (not yet enacted); HMRC CBAM policy summary updated 17 December 2026.
 - **`eudr` rules** — Regulation (EU) 2023/1115 (consolidated 18 September 2026, as amended by (EU) 2024/3234, (EU) 2025/2650 and Delegated Regulation (EU) 2026/2102): Annex I wood entries, Art. 1(2), 2(13), 2(14), 2(28), 3, 4, 4a, 9, 26(4), 38; Regulation (EU) No 995/2010 Annex (EUTR); IR (EU) 2025/1093 (country risk list); EUDR Information System User Guide v3.0 (16 September 2026); GeoJSON File Description (17 August 2026); DG TAXUD TARIC data for Regulation (EU) 2023/1115, Revision 1 (23 September 2026) — document codes C716, C717, Y129, Y132, C718, Y133, Y141, Y142, Y187, Y190, Y191, C720, C725, Y196, Y188. The GCJ-02 / BD-09 maths follows the public de-facto formulas (wandergis/coordtransform) for diagnosis only; the shift is measured at 19.84–709.42 m (mean 387.61 m across 100,000 points).
 - Where the legal texts are read directly:
   - EUR-Lex — Decision (EU) 2026/2813: <https://eur-lex.europa.eu/eli/dec_impl/2026/2813/oj/eng>
@@ -377,7 +380,7 @@ python -m unittest discover -s tests -v     # standard library only
 python -m pytest -q                          # if pytest is installed
 ```
 
-191 tests: 65 for the machinery gate (Annex counts, canonicalisation, amendments, duplicate rows, withdrawal dates, extraction, gate/CLI behaviour), 32 boundary tests for the CBAM gate (50.00 vs 50.01 t, GBP 49,999.99 vs 50,000, rolling-window roll-off, forward test, electricity not a UK good, indirect scoring per sector, contradictions), 78 for the EUDR gate (Annex I wood classification and the EUTR flag, datum round-trips and the ~629 m Foshan GCJ-02 offset, geometry parsing with Decimal tokens, six-decimal precision, the 4 ha point-or-polygon rule, closed / duplicate / self-intersecting rings, Amap / Baidu / unknown-source detection, factory pin, the ten Article 9 points, species binomials and fibre shares, legality documents, DDS status, TARIC C716/C717 and exemption codes, CLI exit codes), 13 for the dispatcher, and 3 snapshot tests that re-run every example and compare it with `examples/expected/`.
+201 tests: 65 for the machinery gate (Annex counts, canonicalisation, amendments, duplicate rows, withdrawal dates, extraction, gate/CLI behaviour), 42 boundary tests for the CBAM gate (50.00 vs 50.01 t, GBP 49,999.99 vs 50,000, rolling-window roll-off, forward test, electricity not a UK good, indirect scoring per sector, contradictions, UK origin split — EU/EEA/CH-origin goods left out of the GBP 50,000 test), 78 for the EUDR gate (Annex I wood classification and the EUTR flag, datum round-trips and the ~629 m Foshan GCJ-02 offset, geometry parsing with Decimal tokens, six-decimal precision, the 4 ha point-or-polygon rule, closed / duplicate / self-intersecting rings, Amap / Baidu / unknown-source detection, factory pin, the ten Article 9 points, species binomials and fibre shares, legality documents, DDS status, TARIC C716/C717 and exemption codes, CLI exit codes), 13 for the dispatcher, and 3 snapshot tests that re-run every example and compare it with `examples/expected/`.
 
 ## Repository layout
 
@@ -391,7 +394,7 @@ eu-compliance-gates/
 │   └── eudr_gate.py         EUDR wood gate: Annex I scope, Article 9, GCJ-02/BD-09, 4 ha, C716/C717
 ├── examples/
 │   ├── machinery-2813/      4 fictional declarations (text)
-│   ├── cbam/                4 fictional importer records (JSON)
+│   ├── cbam/                5 fictional importer records (JSON)
 │   ├── eudr/                3 fictional wood consignment records (JSON)
 │   └── expected/            the exact output of each example
 ├── tests/                   unittest suites (also run under pytest)

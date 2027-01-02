@@ -1,0 +1,20 @@
+{
+  "importer": "Example Fabrication Ltd (fictional)",
+  "destination": "uk",
+  "as_of": "2027-12-01",
+  "expect_next_30d_gbp": 0,
+  "imports": [
+    { "date": "2027-01-20", "market": "uk", "cn": "7306 30 80", "net_mass_t": 12.0, "customs_value_gbp": 30000, "origin": "EU" },
+    { "date": "2027-04-14", "market": "uk", "cn": "7208 51 20", "net_mass_t": 18.0, "customs_value_gbp": 30000, "origin": "EU" },
+    { "date": "2027-09-02", "market": "uk", "cn": "7318 15 90", "net_mass_t": 4.0, "customs_value_gbp": 12000, "origin": "CN" },
+    { "date": "2027-10-11", "market": "uk", "cn": "7318 15 90", "net_mass_t": 3.0, "customs_value_gbp": 8000, "origin": "CN" }
+  ],
+  "supplier_data": {
+    "direct": "yes",
+    "indirect": "unsure",
+    "precursor": "yes",
+    "precursor_mass": "yes",
+    "verified": "yes",
+    "operator": "yes"
+  }
+}
