@@ -31,9 +31,10 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(p.returncode, 0)
         self.assertIn("machinery-2813", p.stdout)
         self.assertIn("cbam", p.stdout)
+        self.assertIn("eudr", p.stdout)
 
     def test_unknown_gate_is_exit_2(self):
-        p = run("eudr")
+        p = run("csrd")
         self.assertEqual(p.returncode, 2)
         self.assertIn("unknown gate", p.stderr)
 
@@ -57,16 +58,38 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(p.returncode, 2)
         self.assertIn("RED", p.stdout)
 
+    def test_eudr_gate_hold(self):
+        p = run("eudr", os.path.join("examples", "eudr", "01_sideboard_foshan_hold.json"))
+        self.assertEqual(p.returncode, 1, p.stderr)
+        self.assertIn("VERDICT  HOLD", p.stdout)
+
+    def test_eudr_gate_fail(self):
+        p = run("eudr", os.path.join("examples", "eudr", "02_amap_factory_pin_fail.json"))
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("VERDICT  FAIL", p.stdout)
+        self.assertIn("GCJ-02", p.stdout)
+
+    def test_eudr_gate_pass(self):
+        p = run("eudr", os.path.join("examples", "eudr", "03_gps_polygon_guangxi_pass.json"))
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("VERDICT  PASS", p.stdout)
+
+    def test_eudr_alias(self):
+        for alias in ("eudr-gate", "eudr_gate"):
+            p = run(alias, os.path.join("examples", "eudr", "03_gps_polygon_guangxi_pass.json"))
+            self.assertEqual(p.returncode, 0, alias + p.stderr)
+
     def test_gate_help_is_forwarded(self):
-        for gate in ("machinery-2813", "cbam"):
+        for gate in ("machinery-2813", "cbam", "eudr"):
             p = run(gate, "--help")
             self.assertEqual(p.returncode, 0, gate)
             self.assertIn("usage", p.stdout.lower(), gate)
 
     def test_gate_input_error_code(self):
-        p = run("cbam", "no-such-file.json")
-        self.assertEqual(p.returncode, 3)
-        self.assertIn("input error", p.stderr)
+        for gate in ("cbam", "eudr"):
+            p = run(gate, "no-such-file.json")
+            self.assertEqual(p.returncode, 3, gate)
+            self.assertIn("input error", p.stderr, gate)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # eu-compliance-gates
 
-Two dependency-free command-line gates for the paperwork that sits in front of an EU/UK import. Feed each one the documents you already have — a supplier's EU declaration of conformity, or an import ledger — and get a short, deterministic answer with the exact provision behind it.
+Three dependency-free command-line gates — **3 of 3 gates** (`machinery-2813`, `cbam`, `eudr`) — for the paperwork that sits in front of an EU/UK import. Feed each one the documents you already have — a supplier's EU declaration of conformity, an import ledger, or one consignment of wood — and get a short, deterministic answer with the exact provision behind it.
 
 Python standard library only (3.9+). No network calls. No install needed to run from a clone.
 
@@ -8,8 +8,9 @@ Python standard library only (3.9+). No network calls. No install needed to run 
 | --- | --- | --- | --- |
 | **`machinery-2813`** | Does each harmonised standard cited on an EU declaration of conformity confer a presumption of conformity under the Machinery Regulation — or is it *restricted* for named EHSR points, or *not listed* at all? | Commission Implementing Decision (EU) 2026/2813, OJ L, 2026/2813, 31.12.2026 (applies from 20 January 2027); Regulation (EU) 2023/1230 | 31 Dec 2026 |
 | **`cbam`** | Is an importer over the **EU 50-tonne** or **UK GBP 50,000** CBAM threshold — and does the supplier evidence cover the ten points a declaration needs? | Regulation (EU) 2023/956 as amended (Art. 2a, 4–8, 20–22; Annexes I, II, IV, VI, VII); IR (EU) 2025/2546, 2025/2621; UK Finance Act 2026 Part 5, Sch. 16–17; SI 2026/802, 2026/809, 2026/830, 2026/995; HMRC CBAM rates Q1 2027 (17 Dec 2026) | 31 Dec 2026 |
+| **`eudr`** | Is this wood product in Annex I and inside the EUDR application date — and does the Article 9 file hold: WGS84 coordinates with six decimal digits from the right datum (not a GCJ-02 / BD-09 map pin), a point for ≤ 4 ha or a closed polygon above it, the ten Article 9 points, an AVAILABLE DDS and TARIC code C716 / C717? | Regulation (EU) 2023/1115 (EUDR) as amended — Annex I wood entries, Art. 1(2), 2(14), 2(28), 3, 4, 4a, 9, 26(4), 38; IR (EU) 2025/1093 (country risk); EUDR Information System User Guide v3.0 (16 Sep 2026); GeoJSON File Description (17 Aug 2026); DG TAXUD TARIC data Rev. 1 (23 Sep 2026) | 1 Jan 2027 |
 
-> Both tools are informational self-checks. They are **not** legal, tax or customs advice, **not** a conformity assessment and **not** an accredited CBAM verification.
+> All three tools are informational self-checks. They are **not** legal, tax or customs advice, **not** a conformity assessment, **not** an accredited CBAM verification and **not** a submission to the EUDR Information System.
 
 ---
 
@@ -26,14 +27,19 @@ python -m eu_compliance_gates machinery-2813 --file examples/machinery-2813/02_m
 # 2) EU / UK CBAM threshold + supplier-data gate
 python -m eu_compliance_gates cbam examples/cbam/03_uk_alu_trigger_52k.json
 python -m eu_compliance_gates cbam examples/cbam/01_eu_steel_310t_unauthorised.json --json
+
+# 3) EUDR wood gate (Regulation (EU) 2023/1115)
+python -m eu_compliance_gates eudr examples/eudr/02_amap_factory_pin_fail.json
+python -m eu_compliance_gates eudr examples/eudr/03_gps_polygon_guangxi_pass.json --json
 ```
 
-Or install it and use the two console scripts:
+Or install it and use the three console scripts:
 
 ```bash
 pip install .            # or: pip install -e .
 machinery-2813-gate "EN 1570-1:2024"
 cbam-gate examples/cbam/02_eu_alu_31t_below_50.json
+eudr-gate examples/eudr/01_sideboard_foshan_hold.json
 ```
 
 Each gate also runs on its own:
@@ -41,13 +47,14 @@ Each gate also runs on its own:
 ```bash
 python -m eu_compliance_gates.machinery_2813 "EN 280-1:2022"
 python -m eu_compliance_gates.cbam examples/cbam/04_both_cement_4000t.json
+python -m eu_compliance_gates.eudr_gate examples/eudr/01_sideboard_foshan_hold.json
 ```
 
 ---
 
 ## Gate 1 — `machinery-2813`
 
-**What it checks.** Commission Implementing Decision (EU) 2026/2813 publishes the harmonised standards for machinery drafted in support of Regulation (EU) 2023/1230. Its Annex lists **793 references**: 1 A-type, 93 B-type, 699 C-type. Of the 792 numbered references, **553 carry a restriction** (69.8%) — a paragraph saying the standard *does not confer a presumption of conformity* for named essential health and safety requirements (EHSR) of Annex III. The reference stays listed; this is not a withdrawal.
+**What it checks.** Commission Implementing Decision (EU) 2026/2813 publishes the harmonised standards for machinery drafted in support of Regulation (EU) 2023/1230. Its Annex lists **793 references**: 1 A-type, 93 B-type, 699 C-type. Of the 792 numbered references, **553 of 792 (69.8%) carry a restriction** — a paragraph saying the standard *does not confer a presumption of conformity* for named essential health and safety requirements (EHSR) of Annex III. The reference stays listed; this is not a withdrawal.
 
 Given the standards cited in a supplier's EU declaration of conformity (or the declaration text itself), the gate returns one verdict per citation:
 
@@ -224,14 +231,142 @@ The gate does not price a declaration, does not verify an emissions figure, and 
 
 ---
 
+## Gate 3 — `eudr`
+
+**What it checks.** Regulation (EU) 2023/1115 on deforestation-free products (EUDR) applies from **30 December 2026** (Art. 38(2)) — the same date EUTR is repealed, and the date by which a due diligence statement (DDS) must be AVAILABLE in the EU Information System before the goods are placed on the market (Art. 4(2), 4(4)(c)). The gate covers the **Annex I wood entries**: Chapter 44 (ex 4401 to ex 4421), ex 47 (pulp of wood), ex 48 (paper and paperboard), wooden seats (ex 9401 31 00, 9401 41 00, 9401 61 00, 9401 69 00, 9401 80 00, 9401 91 90), wooden furniture (ex 9403 30, 9403 40, 9403 50, 9403 60, 9403 91) and prefabricated buildings of wood (ex 9406 10 00).
+
+Given one consignment record — product and CN code, production dates and place, supplier and upstream chain, plot geometry, evidence and DDS / customs status — the gate returns one verdict:
+
+| Verdict | Exit | Meaning |
+| --- | ---: | --- |
+| `PASS` | 0 | In scope; every Article 9 point, the geolocation checks and the DDS / TARIC reference pass. |
+| `HOLD` | 1 | In scope; gaps to close before a DDS can be drafted (listed under `gaps`). |
+| `FAIL` | 2 | In scope with a hard defect — e.g. a GCJ-02 / BD-09 pin, a factory pin, fewer than six decimals, a point over 4 ha, an invalid polygon, missing deforestation-free status, or the wrong TARIC code. |
+| `out` | 0 | Out of scope: not an Annex I wood product, a bamboo/rattan or used/second-hand or waste product, produced before 29 June 2023, or placed on the market before the application date. |
+
+**Scope and dates.** The application date is 30 December 2026 (Art. 38(2)), or 30 June 2027 for a natural person or micro/small operator established by 31 December 2024 — except products covered by the EUTR Annex, for which the deferral does not apply (Art. 38(3); Regulation (EU) No 995/2010 Annex: 9403 30, 9403 40, 9403 50 00, 9403 60, 9403 90 30 and most of Chapter 44 / 47 / 48). Products produced before 29 June 2023 are outside EUDR (Art. 1(2)); bamboo and rattan are outside Annex I (footnote 4); used and second-hand products and waste are excluded.
+
+**The ten Article 9 points** (`Article 9(1)(a)–(h)`):
+
+| # | Point | Rule |
+| ---: | --- | --- |
+| 1 | Product description, trade name and type + 8-digit CN code | Art. 9(1)(a) |
+| 2 | Species — common name and full scientific name (binomial); fibre share for mixed-fibre products (MDF, particleboard, plywood, joinery, furniture) | Art. 9(1)(a) |
+| 3 | Quantity — kilograms of net mass (and pieces where applicable) | Art. 9(1)(b) |
+| 4 | Country and region of production — where the wood was harvested; high-risk country flagged (IR (EU) 2025/1093: Belarus, DPRK, Myanmar, Russia) | Art. 9(1)(c) |
+| 5 | Geolocation of every plot — WGS84, ≥ 6 decimals, point ≤ 4 ha, polygon > 4 ha (below) | Art. 9(1)(d); Art. 2(28) |
+| 6 | Production and harvest date or time range | Art. 9(1)(d) |
+| 7 | Supplier name, postal address and email | Art. 9(1)(e) |
+| 8 | Upstream supply chain — board mill, sawmill, forest: name, address, email, country | Art. 9(1)(e), (d) |
+| 9 | Legality documents — felling permit, forest-right or land-use certificate, timber transport note; a chain-of-custody certificate or business licence alone is not enough | Art. 9(1)(h); Art. 2(40) |
+| 10 | Deforestation-free and no forest-degradation evidence since 31 December 2020 | Art. 9(1)(g); Art. 2(13) |
+
+**The China coordinate trap (plot check, per plot).** EUDR geolocation must be WGS84 (EPSG:4326), decimal degrees, **at least six decimal digits** — and for a plot of **more than 4 hectares** a point is not enough: Art. 2(28) requires a polygon of the perimeter. The gate checks:
+
+- **Datum.** Amap / Gaode, Tencent and WeChat store **GCJ-02**; Baidu Maps stores **BD-09** (GCJ-02 plus a second offset). Inside mainland China the shift is hundreds of metres (measured 19.84–709.42 m, mean 387.61 m across 100,000 points; at the Foshan example 22.31, 113.42 it is about 636 m). A source declared as Amap/Tencent/WeChat/Baidu is a **FAIL**; a source not stated inside the GCJ-02 zone is a **HOLD** with the estimated offset (~ m) to WGS84 at that point; a GPS/BeiDou/RTK/survey export (WGS84) passes; a map share link or screenshot is not a source file (FAIL). The offset is computed from the public de-facto formulas for **diagnosis only — never as a correction**: the only fix is the supplier's original WGS84 source file (GeoJSON, GPX, KML, SHP or Excel). Outside the zone (e.g. France) no shift applies.
+- **Six decimal digits** on every latitude/longitude value (Art. 2(28)) — fewer is a FAIL. GeoJSON numbers keep their trailing zeros when the record is read with `Decimal`.
+- **Point or polygon.** A point must state the area: missing area is a HOLD (the IS Area field is mandatory and defaults to 4 ha); a point with area above 4 ha is a FAIL (polygon required). A polygon must be closed (first = last), have at least three distinct vertices, no duplicate after six-decimal truncation, no crossing edges; its shoelace area is compared with the declared area (a difference over 10% is a HOLD). `kind` must be `harvest_plot` — a `factory`, `warehouse` or `office` pin is a FAIL (a factory address is not a production place, Art. 2(14)).
+- **Coordinates** are read as GeoJSON `Point` / `Polygon` (`[longitude, latitude]`) or as `lat, lng` text (one vertex per line; order option `latlng` or `lnglat`; a first value above 90° is auto-read as a longitude).
+
+**DDS and TARIC reference codes (DG TAXUD TARIC data, Revision 1, 23 September 2026).** The DDS must be **AVAILABLE** with a reference number (Art. 4(2), 4(7)); the customs declaration carries **C716** with the DDS reference number (Art. 26(4)) — or **C717** with the declaration identifier of a micro/small primary operator's one-time simplified declaration (Art. 4a(2)). The gate computes the expected code from the consignment's status and checks the declared code:
+
+| Code | Use |
+| --- | --- |
+| `C716` | Due diligence statement — the DDS reference number |
+| `C717` | Declaration identifier of the simplified declaration (micro or small primary operators, Art. 4a) |
+| `Y129` | Goods other than those falling under EUDR (an “ex” CN code) |
+| `Y132` | Relevant products produced before 29 June 2023 (Art. 1(2)) |
+| `Y133` | Used or second-hand products, waste, recovered products |
+| `Y141` | Micro/small operator established by 31 December 2024 (Art. 38(3), until 29 June 2027) |
+
+A wrong code (e.g. C717 for a full DDS), an unknown code, or a DDS reference quoted to customs that does not match the AVAILABLE DDS is a **FAIL**; no code on a lodged declaration is a **HOLD**; no code before the declaration is lodged is a **NOTE**.
+
+### Usage
+
+```text
+python -m eu_compliance_gates.eudr_gate RECORD.json [--json]
+
+RECORD.json fields:
+  operator                  report label only
+  placing_on_market         ISO date of release for free circulation (required)
+  micro_small_operator      true | false; established_on: ISO date (Art. 38(3) deferral)
+  product                   { description, cn, net_mass_kg, pieces, mixed_fibre,
+                              species: [{ common, scientific, share }] }
+  production                { country, region, product_date, harvest_date }
+  supplier                  { name, address, email }
+  upstream[]                { name, address, email, country }
+  plots[]                   { id, kind (harvest_plot|factory|unknown),
+                              source (gps|gnss|beidou|rtk|wgs84|amap|tencent|wechat|baidu|screenshot|unknown),
+                              area_ha, order (latlng|lnglat),
+                              geometry: GeoJSON Point/Polygon or "lat, lng" text }
+  legality_documents[]      e.g. "Felling permit 2026-11", "Timber transport note"
+  deforestation_free_evidence[]  verifiable evidence items
+  deforestation_found       true | false
+  dds                       { status (available|submitted|draft|none), reference,
+                              simplified_declaration, declaration_identifier }
+  customs                   { declaration_lodged, taric_document_code, reference_quoted }
+```
+
+Exit code: `0` PASS or out of scope · `1` HOLD · `2` FAIL · `3` input error. `--json` prints the full report including every finding, its provision, and the per-plot centroid and estimated GCJ-02 / BD-09 offsets.
+
+### Example
+
+```console
+$ python -m eu_compliance_gates.eudr_gate examples/eudr/02_amap_factory_pin_fail.json
+VERDICT  FAIL - FIX THE DEFECT BEFORE YOU FILE
+Operator  Sample Importer B.V. (fictional)  |  CN 9403 60 90  |  placing on the market 2027-01-05
+Scope     Annex I wood product - in scope from 2026-12-30 (Art. 38(2))
+Rule      Regulation (EU) 2023/1115 (EUDR), consolidated 18 September 2026 - checked 2027-01-01
+
+  [PASS ] CN 9403 60 90 - Wooden furniture (ex 9403 30, 9403 40, 9403 50, 9403 60, 9403 91) - Annex I wood product   (Annex I - Wood entries)
+  [PASS ] placing on the market 2027-01-05 - on or after the application date 2026-12-30 (Art. 38(2))   (Art. 38(2))
+  [PASS ] Product description - Wooden sideboard cabinet, MDF body with solid rubberwood legs   (Art. 9(1)(a))
+  [HOLD ] Scientific name missing or not a full binomial for: eucalyptus (no scientific name); pine (no scientific name); rubberwood (no scientific name) - genera and trade names cannot go into the DDS   (Art. 9(1)(a))
+  [HOLD ] Mixed-fibre product - fibre share missing for: eucalyptus, pine, rubberwood; list each species with its share   (Art. 9(1)(a))
+  [PASS ] Quantity - 4,280 kg net mass (96 pcs)   (Art. 9(1)(b))
+  [PASS ] Country of production - China (Guangdong)   (Art. 9(1)(c))
+  [FAIL ] Plot G-01: fewer than six decimal digits (2 at vertex #1) - Art. 2(28) requires at least six   (Art. 2(28))
+  [FAIL ] Plot G-01: source is Amap / Tencent / WeChat (GCJ-02), not WGS84 - WGS84 point is about 636 m away (bearing 298 deg NW); re-request the supplier's WGS84 source file   (Art. 9(1)(d); Art. 2(28))
+  [FAIL ] Plot G-01: this is the factory, not the harvest plot - a factory, warehouse or office is not a production place (Art. 9(1)(d), Art. 2(14)); ask for the plot where the wood was produced   (Art. 9(1)(d); Art. 2(14))
+  [HOLD ] Plot G-01: plot area missing - the IS Area field is mandatory for a point and defaults to 4 ha when left blank; enter the area in hectares   (Art. 2(28); IS User Guide v3.0)
+  [HOLD ] Harvest date missing - Art. 9(1)(d) asks for the date or time range of production of the wood   (Art. 9(1)(d))
+  [PASS ] Supplier - Sample Wood Furniture Co., Ltd. (fictional), with postal address and email   (Art. 9(1)(e))
+  [HOLD ] Upstream supplier details incomplete - Sample Board Mill (fictional) (email); Sample Sawmill (fictional) (address, email)   (Art. 9(1)(e), (d))
+  [HOLD ] No harvest-legality document among: Business licence (sample); Board mill FSC chain-of-custody certificate (sample) - a chain-of-custody certificate or business licence is not by itself evidence of harvest legality; add the felling permit, forest-right / land-use certificate and timber transport note   (Art. 9(1)(h); Art. 2(40))
+  [HOLD ] No verifiable deforestation-free evidence - a statement that the wood is legal or from plantations is not evidence   (Art. 9(1)(g); Art. 2(13))
+  [HOLD ] DDS is not AVAILABLE (status: none) - the operator must not place the product on the market without a DDS submitted in the Information System   (Art. 4(2), 4(4)(c))
+  [NOTE ] When the customs declaration is lodged, enter TARIC document code C716 (due diligence statement (DDS) reference number)   (Art. 26(4); DG TAXUD TARIC data, Rev. 1 (23 Sep 2026))
+
+  6 PASS | 8 HOLD | 3 FAIL | 1 NOTE
+  Close these before filing: a9.2, a9.2.share, plot.G-01.decimals, plot.G-01.datum, plot.G-01.kind, plot.G-01.area, a9.6, a9.8, a9.9, a9.10, dds.status
+  Informational self-check only - not legal or customs advice, not a submission to the EUDR Information System.
+```
+
+Three fictional consignment records are in [`examples/eudr/`](examples/eudr) with their exact outputs in [`examples/expected/eudr/`](examples/expected/eudr):
+
+| Example | Verdict | Exit |
+| --- | --- | ---: |
+| `01_sideboard_foshan_hold.json` | HOLD — sideboard CN 9403 60 90 from Foshan: plot still missing, species without scientific names, no permit or deforestation-free evidence, no DDS | 1 |
+| `02_amap_factory_pin_fail.json` | FAIL — the same file with an Amap screenshot pin on the factory (22.31, 113.42, 2 decimals, no area): GCJ-02 shift about 636 m | 2 |
+| `03_gps_polygon_guangxi_pass.json` | PASS — confirmed harvest plot, GPS/BeiDou closed polygon of 8.55 ha in WGS84 with six decimals, all ten Article 9 points held, DDS AVAILABLE with reference under C716 | 0 |
+
+### What stays human
+
+The gate checks the format, the datum and the internal consistency of the file. It cannot verify that the polygon is the right plot on the ground, that the felling permit is genuine, that the satellite check is sound, or whether the product description points to the right CN subheading (for a sideboard, 9403 60 10 or 9403 60 90 — confirm with the customs broker). The GCJ-02 / BD-09 offset is an estimate for diagnosis, not a conversion: ask the supplier for the original WGS84 source file (GPS, BeiDou, RTK or survey export). A DDS entered on a placeholder or invented coordinate would be a false declaration. Leave the risk assessment (Art. 10) and the decision to place the goods on the market to the operator.
+
+---
+
 ## Data provenance
 
 - **`machinery_2813` table** — extracted from the English Official Journal issue XHTML of Decision (EU) 2026/2813 (Publications Office Cellar, `oj/L_202602813`, 31 December 2026): 793 rows in the format `part|designation[;amendment…]|EHSR points|flags|withdrawal date`. Row order is the item number within each Part. Flags: `x` restricted, `g` restricted for the general principles.
 - **`cbam` rules** — Regulation (EU) 2023/956 (consolidated 20 October 2025, as amended by Regulation (EU) 2025/2083), IR (EU) 2025/2546 and 2025/2621; UK Finance Act 2026 Part 5, Sch. 16–17, and SI 2026/802, 2026/809, 2026/830, 2026/995; HMRC CBAM rates for Q1 2027 published 17 December 2026.
-- Where the two legal texts are read directly:
+- **`eudr` rules** — Regulation (EU) 2023/1115 (consolidated 18 September 2026, as amended by (EU) 2024/3234, (EU) 2025/2650 and Delegated Regulation (EU) 2026/2102): Annex I wood entries, Art. 1(2), 2(13), 2(14), 2(28), 3, 4, 4a, 9, 26(4), 38; Regulation (EU) No 995/2010 Annex (EUTR); IR (EU) 2025/1093 (country risk list); EUDR Information System User Guide v3.0 (16 September 2026); GeoJSON File Description (17 August 2026); DG TAXUD TARIC data for Regulation (EU) 2023/1115, Revision 1 (23 September 2026) — document codes C716, C717, Y129, Y132, C718, Y133, Y141, Y142, Y187, Y190, Y191, C720, C725, Y196, Y188. The GCJ-02 / BD-09 maths follows the public de-facto formulas (wandergis/coordtransform) for diagnosis only; the shift is measured at 19.84–709.42 m (mean 387.61 m across 100,000 points).
+- Where the legal texts are read directly:
   - EUR-Lex — Decision (EU) 2026/2813: <https://eur-lex.europa.eu/eli/dec_impl/2026/2813/oj/eng>
   - EUR-Lex — Regulation (EU) 2023/956: <https://eur-lex.europa.eu/eli/reg/2023/956/oj/eng>
+  - EUR-Lex — Regulation (EU) 2023/1115: <https://eur-lex.europa.eu/eli/reg/2023/1115/oj>
   - HMRC — rates for the Carbon Border Adjustment Mechanism: <https://www.gov.uk/guidance/rates-for-the-carbon-border-adjustment-mechanism-cbam>
+  - EUDR Information System User Guide and GeoJSON File Description: <https://webgate.ec.europa.eu/imsoc-guide/tracesnt-help/Content/en/documents-certificates/eudr-information-system-user-guide.html> · <https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html>
 
 Snapshots carry a date in their output (`table_as_of` / `checked_on`: 2026-12-31). A new Decision or a new rate is a new snapshot — please do not hand-edit the Annex table.
 
@@ -242,7 +377,7 @@ python -m unittest discover -s tests -v     # standard library only
 python -m pytest -q                          # if pytest is installed
 ```
 
-108 tests: 65 for the machinery gate (Annex counts, canonicalisation, amendments, duplicate rows, withdrawal dates, extraction, gate/CLI behaviour), 32 boundary tests for the CBAM gate (50.00 vs 50.01 t, GBP 49,999.99 vs 50,000, rolling-window roll-off, forward test, electricity not a UK good, indirect scoring per sector, contradictions), 9 for the dispatcher, and 2 snapshot tests that re-run every example and compare it with `examples/expected/`.
+191 tests: 65 for the machinery gate (Annex counts, canonicalisation, amendments, duplicate rows, withdrawal dates, extraction, gate/CLI behaviour), 32 boundary tests for the CBAM gate (50.00 vs 50.01 t, GBP 49,999.99 vs 50,000, rolling-window roll-off, forward test, electricity not a UK good, indirect scoring per sector, contradictions), 78 for the EUDR gate (Annex I wood classification and the EUTR flag, datum round-trips and the ~629 m Foshan GCJ-02 offset, geometry parsing with Decimal tokens, six-decimal precision, the 4 ha point-or-polygon rule, closed / duplicate / self-intersecting rings, Amap / Baidu / unknown-source detection, factory pin, the ten Article 9 points, species binomials and fibre shares, legality documents, DDS status, TARIC C716/C717 and exemption codes, CLI exit codes), 13 for the dispatcher, and 3 snapshot tests that re-run every example and compare it with `examples/expected/`.
 
 ## Repository layout
 
@@ -252,10 +387,12 @@ eu-compliance-gates/
 │   ├── __init__.py
 │   ├── __main__.py          python -m eu_compliance_gates <gate>
 │   ├── machinery_2813.py    Decision (EU) 2026/2813 gate (Annex table embedded)
-│   └── cbam.py              EU 50 t / UK GBP 50,000 CBAM gate
+│   ├── cbam.py              EU 50 t / UK GBP 50,000 CBAM gate
+│   └── eudr_gate.py         EUDR wood gate: Annex I scope, Article 9, GCJ-02/BD-09, 4 ha, C716/C717
 ├── examples/
 │   ├── machinery-2813/      4 fictional declarations (text)
 │   ├── cbam/                4 fictional importer records (JSON)
+│   ├── eudr/                3 fictional wood consignment records (JSON)
 │   └── expected/            the exact output of each example
 ├── tests/                   unittest suites (also run under pytest)
 ├── conftest.py              makes the repo importable under pytest without installing
@@ -274,14 +411,17 @@ The code is released under the [MIT License](LICENSE). The Annex table embedded 
 
 ## About
 
-Built and maintained by **RosyBloom Studio**. The same two checks exist as free, no-signup browser tools:
+Built and maintained by **RosyBloom Studio**. The same three checks exist as free, no-signup browser tools:
 
 - EU Machinery declaration check — <https://rosybloomstudio.com/machinery-doc-checker/>
 - EU / UK CBAM threshold and evidence check — <https://rosybloomstudio.com/cbam-checker/>
+- EUDR coordinate trap checker (GCJ-02 ↔ WGS84, 6 decimals, 4 ha point or polygon) — <https://rosybloomstudio.com/eudr-coord-checker/>
 
 No affiliation with the European Union, the European Commission, HMRC or any conformity assessment body.
 
-Background write-ups for the two gates:
+Background write-ups for the three gates:
 
 - EU Machinery 2027 harmonised standards are out: why ~550 of 792 entries carry restrictions (and a Python check) — <https://dev.to/rosybloomstudio/eu-machinery-2027-harmonised-standards-are-out-why-550-of-792-entries-carry-restrictions-and-a-2lc6>
 - EU CBAM 50 t vs UK CBAM GBP 50,000, live 1 Jan 2027: a small Python threshold and supplier-data gate — <https://dev.to/rosybloomstudio/eu-cbam-50-t-vs-uk-cbam-ps50000-live-1-jan-2027-a-small-python-threshold-supplier-data-gate-1o1a>
+- EUDR from 30 December 2026: why Chinese supplier GPS coordinates fail validation (GCJ-02 vs WGS84) — <https://dev.to/rosybloomstudio/eudr-from-30-december-2026-why-chinese-supplier-gps-coordinates-fail-validation-gcj-02-vs-wgs84-33h2>
+- EU Machinery 2027, EU/UK CBAM, EUDR: three worked examples, three gates, one six-question decision flow — <https://dev.to/rosybloomstudio/eu-machinery-2027-euuk-cbam-eudr-three-worked-examples-three-gates-one-six-question-decision-33ej>

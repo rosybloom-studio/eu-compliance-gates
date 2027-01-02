@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "eu-compliance-gates"
 version = "0.1.0"
-description = "Dependency-free CLI gates: EU Machinery Regulation harmonised standards (Decision (EU) 2026/2813) and EU/UK CBAM small-import thresholds."
+description = "Dependency-free CLI gates: EU Machinery Regulation harmonised standards (Decision (EU) 2026/2813), EU/UK CBAM small-import thresholds and the EUDR wood gate (Regulation (EU) 2023/1115)."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -17,6 +17,10 @@ keywords = [
     "harmonised-standards",
     "declaration-of-conformity",
     "cbam",
+    "eudr",
+    "2023-1115",
+    "deforestation",
+    "gcj-02",
     "compliance",
 ]
 classifiers = [
@@ -43,6 +47,7 @@ dev = ["pytest>=7"]
 [project.scripts]
 machinery-2813-gate = "eu_compliance_gates.machinery_2813:main"
 cbam-gate = "eu_compliance_gates.cbam:main"
+eudr-gate = "eu_compliance_gates.eudr_gate:main"
 
 [tool.setuptools]
 packages = ["eu_compliance_gates"]

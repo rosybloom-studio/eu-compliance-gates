@@ -21,6 +21,11 @@ CBAM_EXIT = {
     "03_uk_alu_trigger_52k": 0,
     "04_both_cement_4000t": 1,
 }
+EUDR_EXIT = {
+    "01_sideboard_foshan_hold": 1,
+    "02_amap_factory_pin_fail": 2,
+    "03_gps_polygon_guangxi_pass": 0,
+}
 
 
 def run(module, *args):
@@ -46,6 +51,16 @@ class ExampleOutputTests(unittest.TestCase):
                         os.path.join("examples", "cbam", name + ".json"))
                 self.assertEqual(p.returncode, code, p.stderr)
                 with open(os.path.join(EXAMPLES, "expected", "cbam", name + ".txt"),
+                          encoding="utf-8") as fh:
+                    self.assertEqual(p.stdout, fh.read())
+
+    def test_eudr_examples(self):
+        for name, code in EUDR_EXIT.items():
+            with self.subTest(name=name):
+                p = run("eu_compliance_gates.eudr_gate",
+                        os.path.join("examples", "eudr", name + ".json"))
+                self.assertEqual(p.returncode, code, p.stderr)
+                with open(os.path.join(EXAMPLES, "expected", "eudr", name + ".txt"),
                           encoding="utf-8") as fh:
                     self.assertEqual(p.stdout, fh.read())
 

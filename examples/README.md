@@ -7,6 +7,7 @@ Run from the repository root:
 ```bash
 python -m eu_compliance_gates machinery-2813 --file examples/machinery-2813/02_mewp_restricted.txt
 python -m eu_compliance_gates cbam examples/cbam/03_uk_alu_trigger_52k.json
+python -m eu_compliance_gates eudr examples/eudr/01_sideboard_foshan_hold.json
 ```
 
 The exact output of each command is stored in `expected/` and checked by `tests/test_examples.py`.
@@ -28,3 +29,11 @@ The exact output of each command is stored in `expected/` and checked by `tests/
 | `02_eu_alu_31t_below_50.json` | OUT OF SCOPE — 31 t of aluminium, below the EU 50 t line | 0 |
 | `03_uk_alu_trigger_52k.json` | GREEN — UK rolling test triggered on 1 Feb 2027 (GBP 52,000) | 0 |
 | `04_both_cement_4000t.json` | AMBER — 4,000 t cement in the EU and onward UK imports, supplier evidence gaps | 1 |
+
+## `eudr/` — wood consignment records (JSON)
+
+| File | Verdict | Exit |
+| --- | --- | ---: |
+| `01_sideboard_foshan_hold.json` | HOLD — sideboard CN 9403 60 90 from Foshan: harvest plot still missing, species without scientific names or shares, no permit or deforestation-free evidence, no DDS | 1 |
+| `02_amap_factory_pin_fail.json` | FAIL — the same file with an Amap screenshot pin on the factory (22.31, 113.42, two decimals, no area): GCJ-02 shift about 636 m, factory is not a harvest plot | 2 |
+| `03_gps_polygon_guangxi_pass.json` | PASS — confirmed harvest plot, GPS/BeiDou closed polygon of 8.55 ha in WGS84 with six decimals, all ten Article 9 points held, DDS AVAILABLE with its reference under TARIC C716 | 0 |

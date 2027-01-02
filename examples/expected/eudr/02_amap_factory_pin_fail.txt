@@ -1,0 +1,27 @@
+VERDICT  FAIL - FIX THE DEFECT BEFORE YOU FILE
+Operator  Sample Importer B.V. (fictional)  |  CN 9403 60 90  |  placing on the market 2027-01-05
+Scope     Annex I wood product - in scope from 2026-12-30 (Art. 38(2))
+Rule      Regulation (EU) 2023/1115 (EUDR), consolidated 18 September 2026 - checked 2027-01-01
+
+  [PASS ] CN 9403 60 90 - Wooden furniture (ex 9403 30, 9403 40, 9403 50, 9403 60, 9403 91) - Annex I wood product   (Annex I - Wood entries)
+  [PASS ] placing on the market 2027-01-05 - on or after the application date 2026-12-30 (Art. 38(2))   (Art. 38(2))
+  [PASS ] Product description - Wooden sideboard cabinet, MDF body with solid rubberwood legs   (Art. 9(1)(a))
+  [HOLD ] Scientific name missing or not a full binomial for: eucalyptus (no scientific name); pine (no scientific name); rubberwood (no scientific name) - genera and trade names cannot go into the DDS   (Art. 9(1)(a))
+  [HOLD ] Mixed-fibre product - fibre share missing for: eucalyptus, pine, rubberwood; list each species with its share   (Art. 9(1)(a))
+  [PASS ] Quantity - 4,280 kg net mass (96 pcs)   (Art. 9(1)(b))
+  [PASS ] Country of production - China (Guangdong)   (Art. 9(1)(c))
+  [FAIL ] Plot G-01: fewer than six decimal digits (2 at vertex #1) - Art. 2(28) requires at least six   (Art. 2(28))
+  [FAIL ] Plot G-01: source is Amap / Tencent / WeChat (GCJ-02), not WGS84 - WGS84 point is about 636 m away (bearing 298 deg NW); re-request the supplier's WGS84 source file   (Art. 9(1)(d); Art. 2(28))
+  [FAIL ] Plot G-01: this is the factory, not the harvest plot - a factory, warehouse or office is not a production place (Art. 9(1)(d), Art. 2(14)); ask for the plot where the wood was produced   (Art. 9(1)(d); Art. 2(14))
+  [HOLD ] Plot G-01: plot area missing - the IS Area field is mandatory for a point and defaults to 4 ha when left blank; enter the area in hectares   (Art. 2(28); IS User Guide v3.0)
+  [HOLD ] Harvest date missing - Art. 9(1)(d) asks for the date or time range of production of the wood   (Art. 9(1)(d))
+  [PASS ] Supplier - Sample Wood Furniture Co., Ltd. (fictional), with postal address and email   (Art. 9(1)(e))
+  [HOLD ] Upstream supplier details incomplete - Sample Board Mill (fictional) (email); Sample Sawmill (fictional) (address, email)   (Art. 9(1)(e), (d))
+  [HOLD ] No harvest-legality document among: Business licence (sample); Board mill FSC chain-of-custody certificate (sample) - a chain-of-custody certificate or business licence is not by itself evidence of harvest legality; add the felling permit, forest-right / land-use certificate and timber transport note   (Art. 9(1)(h); Art. 2(40))
+  [HOLD ] No verifiable deforestation-free evidence - a statement that the wood is legal or from plantations is not evidence   (Art. 9(1)(g); Art. 2(13))
+  [HOLD ] DDS is not AVAILABLE (status: none) - the operator must not place the product on the market without a DDS submitted in the Information System   (Art. 4(2), 4(4)(c))
+  [NOTE ] When the customs declaration is lodged, enter TARIC document code C716 (due diligence statement (DDS) reference number)   (Art. 26(4); DG TAXUD TARIC data, Rev. 1 (23 Sep 2026))
+
+  6 PASS | 8 HOLD | 3 FAIL | 1 NOTE
+  Close these before filing: a9.2, a9.2.share, plot.G-01.decimals, plot.G-01.datum, plot.G-01.kind, plot.G-01.area, a9.6, a9.8, a9.9, a9.10, dds.status
+  Informational self-check only - not legal or customs advice, not a submission to the EUDR Information System.

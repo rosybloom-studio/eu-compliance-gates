@@ -1,0 +1,39 @@
+{
+  "_note": "Fictional consignment. The supplier has replied on product, quantity and supplier details; the harvest plot, scientific names, legality permits and deforestation-free evidence are still missing. Same fictional case as Worked Example 3 (EUDR - wooden sideboard from Foshan).",
+  "operator": "Sample Importer B.V. (fictional)",
+  "placing_on_market": "2027-01-05",
+  "micro_small_operator": false,
+  "product": {
+    "description": "Wooden sideboard cabinet, MDF body with solid rubberwood legs",
+    "cn": "9403 60 90",
+    "net_mass_kg": 4280,
+    "pieces": 96,
+    "mixed_fibre": true,
+    "species": [
+      {"common": "eucalyptus", "scientific": "", "share": null},
+      {"common": "pine", "scientific": "", "share": null},
+      {"common": "rubberwood", "scientific": "", "share": null}
+    ]
+  },
+  "production": {
+    "country": "China",
+    "region": "Guangdong",
+    "product_date": "2026-11",
+    "harvest_date": ""
+  },
+  "supplier": {
+    "name": "Sample Wood Furniture Co., Ltd. (fictional)",
+    "address": "Foshan, Guangdong, China",
+    "email": "export@sample-wood.example"
+  },
+  "upstream": [
+    {"name": "Sample Board Mill (fictional)", "address": "Guangxi, China", "email": "", "country": "China"},
+    {"name": "Sample Sawmill (fictional)", "address": "", "email": "", "country": "Vietnam"}
+  ],
+  "plots": [],
+  "legality_documents": ["Business licence (sample)", "Board mill FSC chain-of-custody certificate (sample)"],
+  "deforestation_free_evidence": [],
+  "deforestation_found": false,
+  "dds": {"status": "none", "reference": "", "simplified_declaration": false},
+  "customs": {"declaration_lodged": false, "taric_document_code": "", "reference_quoted": ""}
+}

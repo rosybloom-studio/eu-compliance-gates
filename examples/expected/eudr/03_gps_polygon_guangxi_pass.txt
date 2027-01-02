@@ -1,0 +1,26 @@
+VERDICT  PASS - ARTICLE 9 FILE READY FOR A DDS
+Operator  Sample Importer B.V. (fictional)  |  CN 9403 60 10  |  placing on the market 2027-01-12
+Scope     Annex I wood product - in scope from 2026-12-30 (Art. 38(2))
+Rule      Regulation (EU) 2023/1115 (EUDR), consolidated 18 September 2026 - checked 2027-01-01
+
+  [PASS ] CN 9403 60 10 - Wooden furniture (ex 9403 30, 9403 40, 9403 50, 9403 60, 9403 91) - Annex I wood product   (Annex I - Wood entries)
+  [PASS ] placing on the market 2027-01-12 - on or after the application date 2026-12-30 (Art. 38(2))   (Art. 38(2))
+  [PASS ] Product description - Rubberwood dining table, 20 pieces   (Art. 9(1)(a))
+  [PASS ] Species - 1 with a common name and full scientific name   (Art. 9(1)(a))
+  [PASS ] Quantity - 1,850 kg net mass (20 pcs)   (Art. 9(1)(b))
+  [PASS ] Country of production - China (Guangxi)   (Art. 9(1)(c))
+  [PASS ] Plot PLOT-01: 6 decimal digits on every value (at least six)   (Art. 2(28))
+  [PASS ] Plot PLOT-01: declared as a GPS / BeiDou / survey export (WGS84) inside the GCJ-02 zone - keep the original export file as evidence   (Art. 9(1)(d))
+  [PASS ] Plot PLOT-01: confirmed as the harvest / planting plot   (Art. 9(1)(d); Art. 2(14))
+  [PASS ] Plot PLOT-01: valid polygon enclosing about 8.55 ha (over 4 ha) - 4 distinct vertices, closed, no crossing edges   (Art. 2(28))
+  [PASS ] Dates - produced 2026-12, harvested 2026-12   (Art. 9(1)(d))
+  [PASS ] Supplier - Sample Timber Furniture Co., Ltd. (fictional), with postal address and email   (Art. 9(1)(e))
+  [PASS ] Upstream chain - 1 supplier(s) with name, address, email and country   (Art. 9(1)(e), (d))
+  [PASS ] Legality documents - 3 held (Felling permit (sample) 2026-11; Forest-right certificate (sample) 2026-11; Timber transport note (sample) 2026-11)   (Art. 9(1)(h))
+  [PASS ] Deforestation-free evidence - 1 item(s) held   (Art. 9(1)(g))
+  [PASS ] DDS AVAILABLE - reference DDS-2027-SAMPLE-0001   (Art. 4(2), 4(7))
+  [PASS ] TARIC document code C716 - due diligence statement (DDS) reference number   (Art. 26(4); DG TAXUD TARIC data, Rev. 1 (23 Sep 2026))
+  [PASS ] DDS reference DDS-2027-SAMPLE-0001 quoted in the customs declaration   (Art. 26(4))
+
+  18 PASS | 0 HOLD | 0 FAIL | 0 NOTE
+  Informational self-check only - not legal or customs advice, not a submission to the EUDR Information System.

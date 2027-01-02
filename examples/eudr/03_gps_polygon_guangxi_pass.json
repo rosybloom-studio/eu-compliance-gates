@@ -1,0 +1,74 @@
+{
+  "_note": "Fictional consignment. A confirmed harvest plot of about 8.6 ha in Guangxi, exported from a GPS/BeiDou device as a closed WGS84 polygon with six decimals; all ten Article 9 points are held and the DDS is AVAILABLE with its reference quoted under TARIC code C716.",
+  "operator": "Sample Importer B.V. (fictional)",
+  "placing_on_market": "2027-01-12",
+  "micro_small_operator": false,
+  "product": {
+    "description": "Rubberwood dining table, 20 pieces",
+    "cn": "9403 60 10",
+    "net_mass_kg": 1850,
+    "pieces": 20,
+    "mixed_fibre": false,
+    "species": [
+      {"common": "rubberwood", "scientific": "Hevea brasiliensis", "share": 1.0}
+    ]
+  },
+  "production": {
+    "country": "China",
+    "region": "Guangxi",
+    "product_date": "2026-12",
+    "harvest_date": "2026-12"
+  },
+  "supplier": {
+    "name": "Sample Timber Furniture Co., Ltd. (fictional)",
+    "address": "Guigang, Guangxi, China",
+    "email": "export@sample-timber.example"
+  },
+  "upstream": [
+    {
+      "name": "Sample Forestry Cooperative (fictional)",
+      "address": "Guigang, Guangxi, China",
+      "email": "plots@sample-forest.example",
+      "country": "China"
+    }
+  ],
+  "plots": [
+    {
+      "id": "PLOT-01",
+      "kind": "harvest_plot",
+      "source": "gps",
+      "area_ha": 8.6,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [108.500000, 22.500000],
+            [108.503000, 22.500000],
+            [108.503000, 22.502500],
+            [108.500000, 22.502500],
+            [108.500000, 22.500000]
+          ]
+        ]
+      }
+    }
+  ],
+  "legality_documents": [
+    "Felling permit (sample) 2026-11",
+    "Forest-right certificate (sample) 2026-11",
+    "Timber transport note (sample) 2026-11"
+  ],
+  "deforestation_free_evidence": [
+    "Sample GIS check: PLOT-01 was not deforested or degraded after 31 December 2020 (report 2026-12-20)"
+  ],
+  "deforestation_found": false,
+  "dds": {
+    "status": "available",
+    "reference": "DDS-2027-SAMPLE-0001",
+    "simplified_declaration": false
+  },
+  "customs": {
+    "declaration_lodged": true,
+    "taric_document_code": "C716",
+    "reference_quoted": "DDS-2027-SAMPLE-0001"
+  }
+}
